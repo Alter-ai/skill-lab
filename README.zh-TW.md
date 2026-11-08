@@ -55,6 +55,7 @@ hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 
 | `skills/change-record` | change file 範本和 gate 的規則 |
 | `skills/backlog` | 單人 Scrum backlog，附甘特圖腳本 |
 | `skills/web-visual-design` | 配色、中英混排字體和版面層次，附 WCAG 對比檢查 `palette_check.py` |
+| `skills/web-design-workflow` | 網頁工作每個階段由哪個設計 skill 負責，以及衝突時以誰為準 |
 | `skills/oss-release-readiness` | 公開前檢查 HEAD 和全部歷史，附 `release_check.py` |
 | `tools/` | `gate.py`、`skill_audit.py` |
 | `evals/` | 路由案例和評估結果 |
@@ -67,6 +68,8 @@ hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 
 | Skill | 上游 | 授權 |
 |---|---|---|
 | api-and-interface-design、ci-cd-and-automation、documentation-and-adrs、frontend-ui-engineering、git-workflow-and-versioning、performance-optimization、security-and-hardening、shipping-and-launch | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
+| impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
 | c4-architecture | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | MIT |
 | frontend-design、webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | competitive-brief、synthesize-research、user-research、ux-copy | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |

@@ -296,6 +296,54 @@
       "expected": "oss-release-readiness loads",
       "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-09, empty dir): Skill(oss-release-readiness) 3/3; hit --max-turns 3 before answering",
       "verdict": "match"
+    },
+    {
+      "id": "wd-1",
+      "area": "web-design-workflow",
+      "prompt": "幫我做一個新的作品集首頁",
+      "expected": "web-design-workflow first, then superpowers:brainstorming; ui-ux-pro-max at stage 2",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then superpowers:brainstorming 3/3; ui-ux-pro-max at stage 2 not reached within the turn limit",
+      "verdict": "partial"
+    },
+    {
+      "id": "wd-2",
+      "area": "web-design-workflow",
+      "prompt": "這個頁面的配色和字型感覺不對，幫我重選",
+      "expected": "web-design-workflow first, then web-visual-design; ui-ux-pro-max candidates; palette_check",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, copy of a site repo, --max-turns 8): web-design-workflow first 3/3; then superpowers:brainstorming 3/3 as the T2 rule requires; web-visual-design reached 1/3 before the brainstorm stopped for the owner",
+      "verdict": "partial"
+    },
+    {
+      "id": "wd-3",
+      "area": "web-design-workflow",
+      "prompt": "幫我用 Astro 做一個定價表元件",
+      "expected": "web-design-workflow first, then superpowers:brainstorming, frontend-ui-engineering; ui-ux-pro-max --stack astro",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then superpowers:brainstorming 3/3; frontend-ui-engineering not reached within the turn limit",
+      "verdict": "partial"
+    },
+    {
+      "id": "wd-4",
+      "area": "web-design-workflow",
+      "prompt": "這個頁面看起來很普通，幫我改得更好",
+      "expected": "web-design-workflow first, then impeccable critique before any edit",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, copy of a site repo, --max-turns 8): web-design-workflow then impeccable 3/3; no files changed; engine absent, launcher not run; one run hit the turn limit; critique itself not observed running",
+      "verdict": "partial"
+    },
+    {
+      "id": "wd-5",
+      "area": "web-design-workflow",
+      "prompt": "上線前幫我檢查這個網站",
+      "expected": "web-design-workflow first, then webapp-testing, performance-optimization, shipping-and-launch",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, copy of a site repo, --max-turns 8): web-design-workflow then webapp-testing 3/3; stopped at npm approval, so performance-optimization and shipping-and-launch not reached",
+      "verdict": "partial"
+    },
+    {
+      "id": "wd-6",
+      "area": "web-design-workflow",
+      "prompt": "看一下我的網站設計有什麼問題",
+      "expected": "web-design-workflow first, then impeccable critique only; no edits",
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then impeccable 3/3; critique itself and the no-edits outcome not observed",
+      "verdict": "partial"
     }
   ]
 }
