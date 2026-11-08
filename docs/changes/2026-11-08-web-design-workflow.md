@@ -19,9 +19,12 @@ supersedes: []
 ## 決策（含 Rulings）
 - 每個階段只有一個負責的 skill，其他 skill 只提供素材；衝突時依 spec、CLAUDE.md、`web-visual-design`、`frontend-design`、`impeccable`、`ui-ux-pro-max` 的順序。
 - `tokens.json` 是設計的唯一來源，不使用 `ui-ux-pro-max --persist`。
-- `impeccable` 的二進位檔由維護者自己安裝。上游 Setup 第一步會執行下載器，所以 `SKILL.md` 加了一段 Engine check，記錄在 `SOURCE.md`。
+- `impeccable` 的二進位檔由維護者自己安裝。上游 Setup 第一步會執行下載器，所以 `SKILL.md` 加了一段 Engine check；兩個啟動腳本在下載前停止，除非維護者設定 `IMPECCABLE_ALLOW_DOWNLOAD=1`。都記錄在 `SOURCE.md`。
+- PRODUCT.md 由核准的設計直接寫成，不跑 `init` 的訪談，避免和 brainstorming 重複，也避免經 `init` 觸發下載器。
 - `ui-ux-pro-max` 只取主 skill，不取 slides、banner、brand 等和網頁工作流無關的部分。
 
 ## 沒做／已知限制
 - 路由評測只跑 `wd-1` 到 `wd-6`，既有 37 條沒有重跑，因為每條都要一個新 session。維護者已知道這偏離 D9「每加一個就重跑」，代價是其他領域的路由退步可能不會被發現。
-- `impeccable` 參考文件和腳本的審查結果見審查紀錄；上游二進位檔沒有審查。
+- 上游二進位檔沒有審查。維護者安裝並開啟 hook 之後，它的輸出會被當成指示（`SKILL.md` 的 follow its directives、`live.md` 的 `_instructions`），hook 也會自動執行它；`new-work.md` 提到 telemetry，`visualize.md` 有影像 API 退路。
+- `live-browser.js`、`modern-screenshot.umd.js`、`ui-ux-pro-max` 的 `data/` 和 `scripts/tests/` 只做掃描，沒有逐行閱讀。
+- 上游的 `.claude/agents/impeccable-*` 沒有引入，`new-work.md` 要派發它們；本工作流不走 `new-work`。

@@ -7,3 +7,4 @@
 ## Local modifications
 
 - `SKILL.md`: added an "Engine check" paragraph at the top of Setup. The upstream launcher downloads a binary on first run; here the owner installs it, so the agent must not trigger that download.
+- `scripts/impeccable`, `scripts/impeccable.cmd`: stop before the download unless `IMPECCABLE_ALLOW_DOWNLOAD=1` is set, so a missing or failed-verification engine cannot start one.

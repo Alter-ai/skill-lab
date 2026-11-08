@@ -105,6 +105,11 @@ rem Last resort: fetch this version's binary from the release channel into
 rem the version-pinned user cache, verify it, then run it. Never inside
 rem another launcher's probe: fail fast and quiet instead.
 if defined IMPECCABLE_LAUNCHER_PROBE exit /b 127
+rem skill-lab: only the owner may start this download.
+if not "%IMPECCABLE_ALLOW_DOWNLOAD%"=="1" (
+  echo impeccable: engine is not installed or failed verification, and the owner installs it. In your own terminal, run this launcher once with IMPECCABLE_ALLOW_DOWNLOAD=1 set. 1>&2
+  exit /b 127
+)
 if not defined version goto fail
 call :read_expected
 if not defined expected if not defined expected_x64 goto no_checksum

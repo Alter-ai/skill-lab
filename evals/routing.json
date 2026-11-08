@@ -333,7 +333,7 @@
       "id": "wd-5",
       "area": "web-design-workflow",
       "prompt": "上線前幫我檢查這個網站",
-      "expected": "web-design-workflow first, then shipping-and-launch with webapp-testing, performance-optimization, impeccable audit",
+      "expected": "web-design-workflow first, then webapp-testing, performance-optimization, shipping-and-launch",
       "observed_baseline": "PENDING",
       "verdict": "pending"
     },

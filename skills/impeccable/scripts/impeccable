@@ -151,6 +151,12 @@ if [ -z "$probing" ] && command -v impeccable >/dev/null 2>&1 && probe_ok impecc
   exec impeccable "$@"
 fi
 
+# skill-lab: only the owner may start this download.
+if [ -z "$probing" ] && [ "${IMPECCABLE_ALLOW_DOWNLOAD:-}" != 1 ]; then
+  echo "impeccable: engine is not installed or failed verification, and the owner installs it. In your own terminal, run this launcher once with IMPECCABLE_ALLOW_DOWNLOAD=1 set." >&2
+  exit 127
+fi
+
 # Last resort: fetch this version's binary for the current platform from the
 # public release channel into the user cache. Needs network; sandboxes without
 # egress preinstall the binary on PATH instead.
