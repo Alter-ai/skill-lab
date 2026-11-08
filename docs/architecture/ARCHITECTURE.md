@@ -38,7 +38,7 @@ C4Container
   Rel(claude, gate, "Calls on tool use and commit")
 ```
 **Scope:** containers are the three things that are edited and shipped separately. Tests and docs are not shown.
-**Key decisions:** the gate is one stdlib-only file so deployment is a single copy.
+**Key decisions:** the gate is one stdlib-only file so deployment is a single copy. Web design work is routed by one skill, `web-design-workflow`, because several imported design skills claim the same requests.
 
 ## AI structured data
 ```yaml

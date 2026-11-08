@@ -55,6 +55,7 @@ Written in this repo (MIT):
 | `skills/change-record` | change-file template and the gate's rules |
 | `skills/backlog` | solo Scrum backlog, with a Gantt chart script |
 | `skills/web-visual-design` | colour, Chinese/Latin type and layout guidance, with `palette_check.py` for WCAG contrast |
+| `skills/web-design-workflow` | which design skill owns each stage of web work, and which source wins a conflict |
 | `skills/oss-release-readiness` | pre-publication check of HEAD and all history, with `release_check.py` |
 | `tools/` | `gate.py`, `skill_audit.py` |
 | `evals/` | routing cases and eval results |
@@ -67,6 +68,8 @@ Imported from other projects. Each directory keeps its own `LICENSE` and a `SOUR
 | Skill | Upstream | License |
 |---|---|---|
 | api-and-interface-design, ci-cd-and-automation, documentation-and-adrs, frontend-ui-engineering, git-workflow-and-versioning, performance-optimization, security-and-hardening, shipping-and-launch | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
+| impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
 | c4-architecture | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | MIT |
 | frontend-design, webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | competitive-brief, synthesize-research, user-research, ux-copy | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |

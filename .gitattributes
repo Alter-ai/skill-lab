@@ -4,3 +4,5 @@
 *.md text eol=lf
 *.json text eol=lf
 *.png binary
+skills/impeccable/scripts/impeccable text eol=lf
+*.cmd text eol=crlf
