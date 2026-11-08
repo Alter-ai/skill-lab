@@ -53,6 +53,6 @@ Latin figures such as a 65 to 75 character measure do not apply to Chinese text.
 
 The project's risk tiers set the process around these stages. A T2 or T3 change starts with `superpowers:brainstorming` at its tier's path, whichever stage it enters at, then goes to that stage's owner.
 
-A `critique` listed as the first step runs before that brainstorm. It leaves the site's files unchanged, and its findings are what the brainstorm discusses.
+A `critique` listed as the first step runs before that brainstorm. It leaves the site's files unchanged, and its findings are what the brainstorm discusses. Site files change only after that brainstorm.
 
 `critique` and `audit` are working tools. The review the risk tier requires still runs separately.

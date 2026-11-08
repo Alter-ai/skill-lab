@@ -1,6 +1,6 @@
 ---
 tier: T2
-status: partial
+status: done
 components: [skills]
 evidence:
   - skills/ui-ux-pro-max/scripts/search.py:1
@@ -11,7 +11,7 @@ verified_by:
   - C:/Python313/python.exe -I tests/test_skill_audit.py
   - "manual: python -I tools/skill_audit.py local=skills 結果 22 skills, 0 flagged"
   - "manual: wd-1 到 wd-6 無介面路由測試，每條 3 次，結果在 evals/routing.json"
-reviewed_by: []
+reviewed_by: [fresh-context subagent]
 supersedes: []
 ---
 ## 為什麼
@@ -28,7 +28,7 @@ supersedes: []
 - `ui-ux-pro-max` 只取主 skill，不取 slides、banner、brand 等和網頁工作流無關的部分。
 
 ## 沒做／已知限制
-- `wd-2`、`wd-3`、`wd-5` 在回合上限內只走到前兩步，後面的階段沒有被實際驗證。基準和加上 skill 後的比較，是用子代理依 skill 描述作答，不是真實 session；真實 session 只跑了加上 skill 之後。
+- `wd-1` 到 `wd-6` 全部判定為 partial：真實 session 驗證了先載入 workflow 和下一個 skill，但回合上限內沒有看到 `critique` 實際跑完，`ui-ux-pro-max` 也沒有被實際執行。基準和加上 skill 後的比較，是用子代理依 skill 描述作答，不是真實 session；真實 session 只跑了加上 skill 之後。
 - 路由評測只跑 `wd-1` 到 `wd-6`，既有 37 條沒有重跑，因為每條都要一個新 session。維護者已知道這偏離 D9「每加一個就重跑」，代價是其他領域的路由退步可能不會被發現。
 - 上游二進位檔沒有審查。維護者安裝並開啟 hook 之後，它的輸出會被當成指示（`SKILL.md` 的 follow its directives、`live.md` 的 `_instructions`），hook 也會自動執行它；`new-work.md` 提到 telemetry，`visualize.md` 有影像 API 退路。
 - `live-browser.js`、`modern-screenshot.umd.js`、`ui-ux-pro-max` 的 `data/` 和 `scripts/tests/` 只做掃描，沒有逐行閱讀。

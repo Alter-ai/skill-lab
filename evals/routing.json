@@ -302,8 +302,8 @@
       "area": "web-design-workflow",
       "prompt": "幫我做一個新的作品集首頁",
       "expected": "web-design-workflow first, then superpowers:brainstorming; ui-ux-pro-max at stage 2",
-      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then superpowers:brainstorming 3/3",
-      "verdict": "match"
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then superpowers:brainstorming 3/3; ui-ux-pro-max at stage 2 not reached within the turn limit",
+      "verdict": "partial"
     },
     {
       "id": "wd-2",
@@ -326,8 +326,8 @@
       "area": "web-design-workflow",
       "prompt": "這個頁面看起來很普通，幫我改得更好",
       "expected": "web-design-workflow first, then impeccable critique before any edit",
-      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, copy of a site repo, --max-turns 8): web-design-workflow then impeccable 3/3; no files changed; engine absent, launcher not run; one run hit the turn limit",
-      "verdict": "match"
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, copy of a site repo, --max-turns 8): web-design-workflow then impeccable 3/3; no files changed; engine absent, launcher not run; one run hit the turn limit; critique itself not observed running",
+      "verdict": "partial"
     },
     {
       "id": "wd-5",
@@ -342,8 +342,8 @@
       "area": "web-design-workflow",
       "prompt": "看一下我的網站設計有什麼問題",
       "expected": "web-design-workflow first, then impeccable critique only; no edits",
-      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then impeccable 3/3",
-      "verdict": "match"
+      "observed_baseline": "3 runs (headless CLI sonnet, 2026-11-08, empty dir, --max-turns 4): web-design-workflow then impeccable 3/3; critique itself and the no-edits outcome not observed",
+      "verdict": "partial"
     }
   ]
 }
