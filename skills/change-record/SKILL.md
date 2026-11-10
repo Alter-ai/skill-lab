@@ -81,6 +81,23 @@ Change: docs/changes/2026-11-04-login.md
 
 Give the fresh-context reviewer only the diff and the requirement, with the change file's path in the prompt. Every conclusion it returns must cite `path:line` or a command that was actually run. Drop conclusions without either.
 
+Every reviewer and re-reviewer ends its report with this block, one JSON object per line. Write the fences exactly as shown. Nothing may follow the block, not even a closing note another instruction asks for; put such notes before it, because a report that ends in anything else loses its findings. Put the requirement in the dispatch prompt, because the plugin's review templates do not ask for it, and give the marker its own line there, which is how the stats tell a forgotten block from a dispatch that never asked for one: `Report contract: review-findings`.
+
+````
+```review-findings
+{"id":"F1","severity":"important","location":"app.py:42","evidence":"pytest tests/test_x.py","status":"open"}
+```
+````
+
+- `id`: `F1`, `F2`, ... A re-review reuses the ids of the findings it checks.
+- `severity`: `critical`, `important` or `minor`.
+- `location`: `path:line`.
+- `evidence`: the command actually run, or `read` if the finding comes from reading the code only.
+- `status`: `open` for a new finding; `addressed` or `not_addressed` on re-review.
+- No findings: keep the block and leave it empty, so "reviewed, nothing found" differs from "forgot the block".
+
+From a skill-lab checkout, `python -I tools/review_stats.py` counts these from the local transcripts and lists every invalid line. A dispatch with that line whose report has no block counts as unstructured; a dispatch without the line and without a block is not counted. An agent with a tool call still pending is not counted; one that crashed right after writing text cannot be told from a finished one. Nothing blocks a commit on either. First-pass hit rate is the share of structured first-pass reports with at least one valid critical or important finding.
+
 ## When the gate blocks
 
 The first stderr line is `gate: blocked (see skill change-record)`, followed by one reason per line. Fix only what the reasons list (add the trailer, fill the field, re-run the tests) or stop and ask the user. Never work around it:
