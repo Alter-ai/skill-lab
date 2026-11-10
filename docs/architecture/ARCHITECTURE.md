@@ -30,14 +30,17 @@ C4Container
     Container(skills, "Skills", "Markdown", "SKILL.md sources under skills/")
     Container(audit, "Skill audit", "Python 3.13", "Static checks for SKILL.md files")
     Container(gate, "Tier gate", "Python 3.13", "commit-msg, pretool and evidence hooks")
+    Container(reviewstats, "Review stats", "Python 3.13", "Counts structured review findings from local transcripts")
   }
 
   Rel(dev, audit, "Runs")
   Rel(audit, skills, "Checks")
   Rel(claude, skills, "Loads deployed copies of")
   Rel(claude, gate, "Calls on tool use and commit")
+  Rel(dev, reviewstats, "Runs")
+  Rel(reviewstats, claude, "Reads subagent transcripts of")
 ```
-**Scope:** containers are the three things that are edited and shipped separately. Tests and docs are not shown.
+**Scope:** containers are the four things that are edited and shipped separately. Tests and docs are not shown.
 **Key decisions:** the gate is one stdlib-only file so deployment is a single copy. Web design work is routed by one skill, `web-design-workflow`, because several imported design skills claim the same requests.
 
 ## AI structured data
@@ -97,6 +100,20 @@ elements:
       - Blocks commits whose Tier/Change trailers or change files fail the rules in skill change-record
     code: tools/gate.py
     parent: skilllab
+  - id: reviewstats
+    level: container
+    type: container
+    name: Review stats
+    tech: Python 3.13
+    description: Counts structured review findings from local transcripts
+    behavior:
+      - Reads each review agent's last report and its final review-findings block, format defined in skill change-record
+      - Counts an agent only if its report ends with a block or its dispatch prompt carries the marker line; a marked agent with no block is unstructured
+      - Lists every invalid line with its reason
+      - Transcript text is parsed as data only; malformed transcript lines are skipped
+      - Exits 0 after reporting, 2 when the transcript root does not exist
+    code: tools/review_stats.py
+    parent: skilllab
 relations:
   - from: dev
     to: skilllab
@@ -117,4 +134,10 @@ relations:
   - from: claude
     to: gate
     label: Calls on tool use and commit
+  - from: dev
+    to: reviewstats
+    label: Runs
+  - from: reviewstats
+    to: claude
+    label: Reads subagent transcripts of
 ```
