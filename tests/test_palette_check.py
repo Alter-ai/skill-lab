@@ -97,15 +97,21 @@ with tempfile.TemporaryDirectory() as t:
         assert pc.main([str(d / "missing.json")]) == 2
         assert pc.main([]) == 2
         assert pc.main([str(bom)]) == 0
+        one, deep = d / "one.json", d / "deep.json"
+        one.write_text(json.dumps({"modes": {"dark": OK_DARK}, "required_modes": ["dark"]}), encoding="utf-8")
+        deep.write_text("[" * 100000, encoding="utf-8")
+        assert pc.main([str(one)]) == 0
+        assert pc.main([str(deep)]) == 2  # too deeply nested to parse: unreadable, not a crash
 
 # required_modes: a single-mode design declares which modes must exist; the default stays light and dark
 DARK_ONLY = {"modes": {"dark": OK_DARK}}
 assert pc.check(DARK_ONLY) == ["light: mode missing"]
 assert pc.check({**DARK_ONLY, "required_modes": ["dark"]}) == []
 assert pc.check({"modes": {"light": mode()}, "required_modes": ["dark"]})[0] == "dark: mode missing"
-for bad in ([], "dark", [1], ["dark", ""], None, {}):  # must not become a way to require nothing
+for bad in ([], "dark", [1], ["dark", ""], None, {}, [" "], ["dark "]):  # must not become a way to require nothing
     probs = pc.check({**DARK_ONLY, "required_modes": bad})
     assert any("required_modes" in p for p in probs), (bad, probs)
+    assert "light: mode missing" in probs, (bad, probs)  # a malformed list falls back to the default, not to nothing
 assert pc.check({"modes": {}, "required_modes": []}), "no modes and nothing required must not pass"
 # a mode that is present is still checked even when it is not required
 extra = pc.check({"modes": {"dark": OK_DARK, "light": cases["low contrast"]["modes"]["light"]}, "required_modes": ["dark"]})
