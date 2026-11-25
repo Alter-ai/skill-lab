@@ -57,7 +57,7 @@ Same checks on what is there: read computed colours into a `tokens.json` and run
 
 | Item | Met when |
 |---|---|
-| Colour | `palette_check` exits 0, both modes, all pairs in use declared, meaningful borders named |
+| Colour | `palette_check` exits 0, both modes (or the single mode the brief asks for, declared in `required_modes`), all pairs in use declared, meaningful borders named |
 | Colour rationale | Every colour has a role and a perceptual reason for its lightness; gamut, not contrast, explains its chroma limit |
 | Memorable element | Exactly one, and what is held back is named |
 | Avoid defaults | Not Inter across the site with Tailwind slate and a glow background; any default kept has a reason from this brief |

@@ -97,4 +97,17 @@ with tempfile.TemporaryDirectory() as t:
         assert pc.main([str(d / "missing.json")]) == 2
         assert pc.main([]) == 2
         assert pc.main([str(bom)]) == 0
+
+# required_modes: a single-mode design declares which modes must exist; the default stays light and dark
+DARK_ONLY = {"modes": {"dark": OK_DARK}}
+assert pc.check(DARK_ONLY) == ["light: mode missing"]
+assert pc.check({**DARK_ONLY, "required_modes": ["dark"]}) == []
+assert pc.check({"modes": {"light": mode()}, "required_modes": ["dark"]})[0] == "dark: mode missing"
+for bad in ([], "dark", [1], ["dark", ""], None, {}):  # must not become a way to require nothing
+    probs = pc.check({**DARK_ONLY, "required_modes": bad})
+    assert any("required_modes" in p for p in probs), (bad, probs)
+assert pc.check({"modes": {}, "required_modes": []}), "no modes and nothing required must not pass"
+# a mode that is present is still checked even when it is not required
+extra = pc.check({"modes": {"dark": OK_DARK, "light": cases["low contrast"]["modes"]["light"]}, "required_modes": ["dark"]})
+assert extra and extra[0].startswith("light:") and "4.47" in extra[0], extra
 print("ok")

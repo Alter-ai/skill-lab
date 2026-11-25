@@ -19,6 +19,8 @@ Read this before choosing or reviewing colours. Tags give the evidence grade and
 
 `python <skill-dir>/scripts/palette_check.py tokens.json` exits 0 (pass), 1 (problems) or 2 (unreadable file or bad usage).
 
+**Both `light` and `dark` must exist.** A design the brief limits to one mode declares it at the top level of the file, `"required_modes": ["dark"]`; the missing mode is then not a problem. An empty or malformed list fails, and any mode that is present is still checked. Use it only when the brief says one mode, and say so in the spec. `[how the script works]`
+
 **Empty or missing `pairs` fail. Listing only some pairs still passes, so list them all:**
 
 - `text`, `muted` and `accent` on every surface, as `body`
