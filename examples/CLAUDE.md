@@ -22,6 +22,7 @@
 7. 架構圖用 c4-architecture，設計決策寫成 ADR（documentation-and-adrs）。
 8. 個人 skill 的原始檔在 skill-lab repo 的 `skills/`，改那裡再部署到 `~/.claude/skills`，不要直接改部署後的副本。
 9. 網頁設計相關工作（新頁面、改版、配色字型、元件、評審、上線前檢查）先載入 web-design-workflow，依它決定階段和要用的 skill。
+10. 結果由你的品味判斷的工作（圖像、畫風、頁面外觀、命名、語氣），或你附了參考資料時，先載入 align-before-build。
 
 # 環境
 
