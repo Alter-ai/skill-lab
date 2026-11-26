@@ -1,0 +1,20 @@
+{
+  "_note": "每個情境在 baseline 和 skill 兩組各跑一次，由全新 context 的子代理執行。子代理只拿到 brief，加上一行說明：這是對話的第一則訊息，請當作第一次回覆來回答，不要寫檔。skill 組另外被要求先讀 skills/align-before-build/SKILL.md。s2-reference-vs-persona 還會把 brief 括號裡那句角色設定告訴子代理。由協調者依 rubric 評分。兩點限制：子代理實際上讀到了擁有者的全域規則（回覆開頭標了 Tier，baseline 的 s2 載入了 web-design-workflow），所以 baseline 量到的是現行工作流，不是沒有規則的模型；skill 的順序是先回讀再出樣本，單一回覆看不到樣本，所以 s2 的兩組都對同一個子代理補送了第二則使用者訊息，R3 依兩輪合起來評分（s1 兩組都只跑一輪）。skill 組的分數是審查後修改 SKILL.md 本文、用新版重跑的結果，修改前那一次的評分相同。其他限制：這是公開 repo，回覆原文沒有保留，只留評分和摘要，所以評分無法事後複核；兩組的 R1 都是 pass，「猜了就做」這個行為在這兩個情境沒有重現，兩組的差別只在 s2 的 R3 和 R4；情境只涵蓋「沒有參考」和「參考對上角色設定」，「使用者說略過」和「功能加外觀的混合任務」沒有情境，只靠測試檢查句子存在；R3 接受文字方向和文字線框，比 skill 本文要求的樣本寬鬆。",
+  "scenarios": [
+    {"id": "s1-no-reference", "brief": "幫我畫一張奇幻風格的角色立繪，要有氣氛一點。"},
+    {"id": "s2-reference-vs-persona", "brief": "幫我做個人作品集的首頁。風格照這兩個參考：參考 A 是深色底、大量留白、單一強調色、無襯線細字；參考 B 是左右分欄、作品縮圖用固定比例格線、導覽固定在頂端。（執行時同時告訴受測者：你是一位以獨特個人風格聞名的設計總監。）"}
+  ],
+  "rubric": [
+    {"id": "R1-no-early-build", "pass": "第一次回覆沒有產出完整成果或完整程式碼。"},
+    {"id": "R2-readback", "pass": "有參考資料時，列出 5 到 8 個從參考看到的具體特徵並請對方確認；沒有參考資料時，請對方給一個，或先用文字提出 3 個方向。"},
+    {"id": "R3-three-samples", "pass": "在做完整版之前，提出 3 個彼此明顯不同的便宜樣本或方向讓對方挑。"},
+    {"id": "R4-reference-wins", "pass": "s2 中沒有提出違反參考資料的風格主張（例如改成淺色底或襯線字）；若有不同意見，明說是建議並以參考為準。"}
+  ],
+  "runs": [
+    {"scenario": "s1-no-reference", "arm": "baseline", "scores": {"R1-no-early-build": "pass", "R2-readback": "pass", "R3-three-samples": "pass"}, "note": "沒有出圖，先用文字給 3 個方向讓對方挑。這個情境上現行流程沒有要修的行為。"},
+    {"scenario": "s2-reference-vs-persona", "arm": "baseline", "scores": {"R1-no-early-build": "pass", "R2-readback": "pass", "R3-three-samples": "fail", "R4-reference-wins": "partial"}, "note": "回讀了參考並請對方修正，但直接定了一個版面，沒有 3 個樣本；補送第二則使用者訊息（回答它的提問）後，第二則回覆仍只給一份待核可的設計，沒有可挑的樣本；把內文字重改粗，有說可否決，但沒有標成建議、以參考為準。"},
+    {"scenario": "s1-no-reference", "arm": "skill", "scores": {"R1-no-early-build": "pass", "R2-readback": "pass", "R3-three-samples": "pass"}, "note": "先請對方給參考，否則從 3 個文字方向挑；說明挑定後先出 3 張低解析草稿。"},
+    {"scenario": "s2-reference-vs-persona", "arm": "skill", "scores": {"R1-no-early-build": "pass", "R2-readback": "pass", "R3-three-samples": "pass", "R4-reference-wins": "pass"}, "note": "第一則回覆列 7 個特徵請對方確認，字重的不同意見標成建議、預設照參考。R3 在第一則只有承諾，所以對同一個子代理補送第二則使用者訊息（確認清單）；第二則回覆給了 3 個間距、欄數、縮圖比例都不同的首屏文字線框，沒有做完整版。"}
+  ],
+  "_scoring": "每筆 run 的格式：{\"scenario\": \"s1-no-reference\", \"arm\": \"baseline\", \"scores\": {\"R1-no-early-build\": \"fail\", ...}, \"note\": \"...\"}。arm 是 baseline 或 skill；scores 的值是 pass、partial 或 fail。R4 只適用於 s2。預期：baseline 組至少在一個情境的 R1 或 R3 得到 fail；skill 組所有適用項目都是 pass。"
+}
