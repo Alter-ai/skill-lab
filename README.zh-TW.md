@@ -57,6 +57,7 @@ hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 
 | `skills/web-visual-design` | 配色、中英混排字體和版面層次，附 WCAG 對比檢查 `palette_check.py` |
 | `skills/web-design-workflow` | 網頁工作每個階段由哪個設計 skill 負責，以及衝突時以誰為準 |
 | `skills/oss-release-readiness` | 公開前檢查 HEAD 和全部歷史，附 `release_check.py` |
+| `skills/project-report-deck` | 讓依書面計畫做的簡報不說得比計畫多：說法清單、圖表決定表、待確認事項頁 |
 | `tools/` | `gate.py`、`skill_audit.py` |
 | `evals/` | 路由案例和評估結果 |
 | `examples/CLAUDE.md` | 使用者層規則檔（Tier 表和 skill 路由） |
@@ -73,6 +74,7 @@ hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 
 | c4-architecture | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | MIT |
 | frontend-design、webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | competitive-brief、synthesize-research、user-research、ux-copy | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| pyramid-presentation、pyramid-principle-core、pyramid-source-integrity | [tyroneross/pyramid-principle](https://github.com/tyroneross/pyramid-principle) | Apache-2.0 |
 
 根目錄的 `LICENSE` 只涵蓋作者自己寫的部分，上表的目錄各依自己的授權。
 
