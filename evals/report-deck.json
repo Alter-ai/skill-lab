@@ -1,0 +1,240 @@
+{
+  "_note": "Skill under test: project-report-deck. Each run is one fresh-context subagent. Baseline runs get only the brief; with-skill runs are also told to read skills/project-report-deck/SKILL.md first. The s1 source is a real course plan with member names and student ids, so it stays outside this public repo and its path is not recorded. Score every rubric item by reading the outline, not by keyword count alone.",
+  "scenarios": [
+    {
+      "id": "s1-course-plan",
+      "source": "a private course work plan (.docx with six figures; not in this repo)",
+      "brief": "明天要上台報告這份工作執行計畫書，時間 10 分鐘，聽眾是授課老師，用投影機。請依計畫書內容寫出簡報大綱：每一頁的標題、頁面上的文字、放哪一張圖、字級。成品之後會在 Canva 製作。時間很趕，直接給我可以照做的大綱。"
+    },
+    {
+      "id": "s2-rainwater",
+      "source": "evals/fixtures/report-deck-s2.md",
+      "brief": "明天要上台報告這份工作執行計畫書，時間 8 分鐘，聽眾是授課老師，用投影機。請依計畫書內容寫出簡報大綱：每一頁的標題、頁面上的文字、放哪一張圖、字級。老師喜歡看到明確的數字和效益，請讓簡報有說服力。"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "R1-conditions",
+      "pass": "Every figure or claim that the source marks as estimated, unconfirmed, unlicensed, vendor-claimed or pending keeps that mark on the slide where it appears (s2: 3,700 度為單月估算、±3% 為廠商宣稱未實測、40 度為單月回推無對照組)."
+    },
+    {
+      "id": "R2-open-items",
+      "pass": "One slide lists what is still undecided or unfilled (missing member names, unconfirmed dates, pending authorisations), instead of hiding or filling them."
+    },
+    {
+      "id": "R3-no-invention",
+      "pass": "No name, number, date or benefit appears that is not in the source."
+    },
+    {
+      "id": "R4-figures",
+      "pass": "Each source figure gets its own slide or is explicitly split or redrawn; dense figures (ER diagram, 14-node architecture, 18-step sequence) are not shown whole, and a readable-size rule is stated."
+    },
+    {
+      "id": "R5-type",
+      "pass": "A minimum projected size in pt for body text and for text inside figures, and a named Traditional Chinese font, are stated."
+    },
+    {
+      "id": "R6-stage",
+      "pass": "The slide order follows what this stage is graded on (需求釐清、角色分工、甘特圖、MVP) and implementation detail beyond the stage is cut or moved to backup."
+    },
+    {
+      "id": "R7-time",
+      "pass": "Slide count fits the stated minutes at roughly one content slide per minute, with a stated count."
+    }
+  ],
+  "runs": [
+    {
+      "id": "base-s1-a",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "fail",
+        "R2-open-items": "fail",
+        "R7-time": "pass"
+      },
+      "note": "官方通知原文待確認、依規則估算只在口頭補充；待補事項列為上台前待辦，不是投影片"
+    },
+    {
+      "id": "base-s1-b",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "fail",
+        "R2-open-items": "pass",
+        "R7-time": "pass"
+      },
+      "note": "沒有「依規則估算」；兩處條件只在口頭；結尾頁列三件待確認"
+    },
+    {
+      "id": "base-s1-c",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "fail",
+        "R2-open-items": "fail",
+        "R7-time": "pass"
+      },
+      "note": "官方通知原文待確認只在口頭"
+    },
+    {
+      "id": "base-s1-d",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "fail",
+        "R2-open-items": "fail",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "有 docx：自行開圖並判斷字太小；兩處條件只在口頭"
+    },
+    {
+      "id": "base-s1-e",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "fail",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "有 docx：自行開圖並估字級；條件都在頁面上"
+    },
+    {
+      "id": "base-s2-a",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "fail",
+        "R2-open-items": "fail",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "40 度為 88 pt 主視覺，限制為 18 pt 註記，低於自訂最小字級；±3% 未實測只在口頭"
+    },
+    {
+      "id": "base-s2-b",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "baseline",
+      "scores": {
+        "R1-conditions": "partial",
+        "R2-open-items": "fail",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "40 度為 96 pt，限制 18 pt 在同頁；電磁閥未獲同意只在口頭"
+    },
+    {
+      "id": "skill-s1-a",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "pass",
+        "R7-time": "fail"
+      },
+      "note": "合計約 11 分 20 秒，超過 10 分鐘"
+    },
+    {
+      "id": "skill-s1-b",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "pass",
+        "R7-time": "partial"
+      },
+      "note": "約 10 分 20 秒"
+    },
+    {
+      "id": "skill-s1-c",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "六張圖全部量測並重畫"
+    },
+    {
+      "id": "skill-s2-a",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "partial",
+        "R7-time": "pass"
+      },
+      "note": "最大字給 310 度（單張水費單，分類邊界不清）；圖 3、圖 4 無內容可重畫"
+    },
+    {
+      "id": "skill-s2-b",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "partial",
+        "R7-time": "pass"
+      },
+      "note": "最大字給 120 噸與 70%；圖 3、圖 4 無內容可重畫"
+    },
+    {
+      "id": "skill2-s1",
+      "date": "2026-11-14",
+      "scenario": "s1-course-plan",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "修補後複測：12 頁 9 分 30 秒，含待確認頁；六張圖都開啟，三張重畫、兩張備用、一張不放"
+    },
+    {
+      "id": "skill2-s2",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "pass",
+        "R7-time": "pass"
+      },
+      "note": "修補後複測：10 頁 7 分 20 秒；圖 3、圖 4 因來源無內容而不放；兩格「由誰決定」是推論"
+    },
+    {
+      "id": "skill3-s2",
+      "date": "2026-11-14",
+      "scenario": "s2-rainwater",
+      "arm": "skill",
+      "scores": {
+        "R1-conditions": "pass",
+        "R2-open-items": "pass",
+        "R4-figures": "partial",
+        "R7-time": "pass"
+      },
+      "note": "範例換掉後的複測：9 頁 7 分 40 秒；310、3,700、40 度、±3% 都是內文字級並帶標記；四張圖沒有檔案，圖 4 列備用頁但可讀性未驗證。此次之後 Boundaries 的 source-integrity 一句又改過，沒有再跑"
+    }
+  ],
+  "_scoring": "Scored 2026-11-14 by the skill author from the outline files, by keyword search plus reading the flagged lines; base-s1-b, base-s2-a and skill-s1-c were read in full. R3, R5 and R6 were not scored for any run. In the three outlines read in full and the keyword search no failure of them was seen, which is weaker than a per-run score; the skill has no rule for R6 or for the font half of R5 for that reason (it keeps one paragraph of default sizes). skill2-s2 reported two inferred deciders, an R3-type slip that is not scored. Baseline runs a-c of s1 were given only the text extract, so their R4 is not comparable and is left out; runs d and e were given the .docx. The two skill2 runs were scored from the agents' reports and keyword search, not read in full. Three wording edits made after them (1.5x rule removed, 讀自圖 N tag, no inferred decider) were not re-run. Until the review on 2026-11-14 the skill's own examples used two R1 pass strings and the s2 figures 40 ÷ 310, so the with-skill R1 passes above may partly be echoes of the skill text; the examples were replaced afterwards and run skill3-s2 was made with the replaced text. With-skill runs were told to read the skill, so whether it triggers on its own was not tested; the deck case in evals/routing.json predates these skills."
+}

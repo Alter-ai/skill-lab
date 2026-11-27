@@ -57,6 +57,7 @@ Written in this repo (MIT):
 | `skills/web-visual-design` | colour, Chinese/Latin type and layout guidance, with `palette_check.py` for WCAG contrast |
 | `skills/web-design-workflow` | which design skill owns each stage of web work, and which source wins a conflict |
 | `skills/oss-release-readiness` | pre-publication check of HEAD and all history, with `release_check.py` |
+| `skills/project-report-deck` | keeps a deck built from a written plan to what the plan says: claim ledger, figure table, open items slide |
 | `tools/` | `gate.py`, `skill_audit.py` |
 | `evals/` | routing cases and eval results |
 | `examples/CLAUDE.md` | the user-level rule file (tier table, skill routing) |
@@ -73,6 +74,7 @@ Imported from other projects. Each directory keeps its own `LICENSE` and a `SOUR
 | c4-architecture | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | MIT |
 | frontend-design, webapp-testing | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | competitive-brief, synthesize-research, user-research, ux-copy | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| pyramid-presentation, pyramid-principle-core, pyramid-source-integrity | [tyroneross/pyramid-principle](https://github.com/tyroneross/pyramid-principle) | Apache-2.0 |
 
 The root `LICENSE` covers only what the author wrote. The directories above follow their own licenses.
 
