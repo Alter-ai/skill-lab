@@ -20,6 +20,9 @@ for heading in ("## Claim ledger", "## Figure table", "## Open items slide"):
     assert heading in body, heading
 # The rule most baseline runs broke (5 of 7): a condition kept only in speaker notes.
 assert "speaker notes are never its only place" in body
+# The three behaviours the change record promises, and who wins against the pyramid skills.
+for rule in ("come before any slide", "on the same slide", "in the main deck", "this skill's rules apply"):
+    assert rule in body, rule
 # Size budget: table pipes and rules are not words.
 words = [w for w in body.split() if any(c.isalnum() for c in w)]
 assert len(words) < 900, len(words)

@@ -9,7 +9,7 @@ A deck made from a written plan may say no more than the plan does. Slides are p
 
 ## Boundaries
 
-`pyramid-presentation` owns the storyline and headlines; load it first. `pyramid-source-integrity` owns how well each claim is supported. When it has run, its record feeds the ledger below: a claim it rates `Low` or `Unverified` takes a tag here, and a `Medium` claim is covered by one source line that names the plan. The Canva or pptx tools own the build. This skill owns what those leave open: where a claim's condition sits, whether each figure can be read, and what is still undecided.
+`pyramid-presentation` owns the storyline and headlines; load it first. Where it or `pyramid-source-integrity` differs from this skill on what to output, on fitting the slot, or on whether a tagged claim may stay, this skill's rules apply. `pyramid-source-integrity` owns how well each claim is supported. When it has run, its record feeds the ledger below: a claim it rates `Low` or `Unverified` takes a tag here, and a `Medium` claim is covered by one source line that names the plan. The Canva or pptx tools own the build. This skill owns what those leave open: where a claim's condition sits, whether each figure can be read, and what is still undecided.
 
 ## Sizes
 
