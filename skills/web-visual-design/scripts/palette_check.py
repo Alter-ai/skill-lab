@@ -1,5 +1,6 @@
 """Check a palette tokens file for WCAG 2.2 contrast. Usage: palette_check.py <tokens.json>
-Exit 0 = pass, 1 = problems found, 2 = unreadable file or bad usage."""
+Exit 0 = pass, 1 = problems found, 2 = unreadable file or bad usage.
+Modes light and dark must both exist, unless the file's top-level "required_modes" lists others, e.g. ["dark"]."""
 import json
 import math
 import re
@@ -98,8 +99,14 @@ def _check_mode(name, mode):
 def check(tokens: dict) -> list[str]:
     modes = tokens.get("modes") if isinstance(tokens, dict) else None
     modes = modes if isinstance(modes, dict) else {}
-    probs = []
-    for name in ("light", "dark"):
+    probs, required = [], ("light", "dark")
+    if isinstance(tokens, dict) and "required_modes" in tokens:
+        declared = tokens["required_modes"]
+        if isinstance(declared, list) and declared and all(isinstance(n, str) and n and n == n.strip() for n in declared):
+            required = declared
+        else:  # fail closed: an empty or malformed list must not mean "require nothing"
+            probs.append("required_modes: must be a non-empty list of mode names")
+    for name in required:
         if name not in modes:
             probs.append(f"{name}: mode missing")
     for name, m in modes.items():  # every mode present, not only light and dark
@@ -114,7 +121,7 @@ def main(argv: list[str]) -> int:
     try:
         with open(argv[0], encoding="utf-8-sig") as f:
             tokens = json.load(f)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:  # RecursionError: JSON nested too deeply
         print(f"cannot read {argv[0]}: {e}", file=sys.stderr)
         return 2
     probs = check(tokens)
