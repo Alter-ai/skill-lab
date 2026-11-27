@@ -75,6 +75,7 @@ elements:
       - web-visual-design/scripts/palette_check.py checks tokens.json for WCAG 2.2 contrast on declared pairs; exits 0 pass, 1 problems, 2 unreadable or bad usage; empty pairs and malformed input are problems, not crashes; light and dark are both required unless tokens.json declares required_modes
       - oss-release-readiness/scripts/release_check.py scans HEAD and all refs of a git repo for forbidden strings (in file contents, commit messages, annotated tags, file names, ref names, and author and committer names and emails), a shallow clone, sensitive paths, notebook outputs, files over 5 MiB, missing LICENSE/README.md/SECURITY.md and missing skill attribution; findings never echo the forbidden text; exits 0 clean, 1 findings, 2 not a git repo, no commits, bad usage or a git failure
       - project-report-deck makes a deck built from a written plan carry each claim's condition on the slide; it requires a claim ledger, a figure table and an open items slide before the slides, and leaves storyline to pyramid-presentation
+      - align-before-build makes taste-judged work start with a read-back of the user's references and three cheap samples; the user's references outrank any skill's aesthetic direction
     code: skills/
     parent: skilllab
   - id: audit
