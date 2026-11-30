@@ -44,7 +44,7 @@ missing 'Tier: T0|T1|T2|T3' trailer in commit message
 
 The hook only acts when `CLAUDE_CODE_CHILD_SESSION=1`. In the author's test (Claude Code desktop on Windows 11, see `docs/changes/2026-11-04-hook-payload-spike.md`) the Bash and PowerShell tools had it set; other versions and platforms are not verified. A plain `git commit` in your terminal is not checked.
 
-To use the skills, copy the directories you want from `skills/` into `~/.claude/skills/`. `examples/CLAUDE.md` is the user-level rule file (tier table and skill routing) the author runs with; adapt it before using it.
+To use the skills, copy the directories you want from `skills/` into `~/.claude/skills/`. `examples/CLAUDE.md` is the user-level rule file the author runs with (`~/.claude/CLAUDE.md`), and `examples/CLAUDE.code.md` holds the tier table and skill routing, placed at `~/code/CLAUDE.md` so it only loads in folders under `~/code`; adapt both before using them.
 
 ## What is in here
 
@@ -60,7 +60,8 @@ Written in this repo (MIT):
 | `skills/project-report-deck` | keeps a deck built from a written plan to what the plan says: claim ledger, figure table, open items slide |
 | `tools/` | `gate.py`, `skill_audit.py` |
 | `evals/` | routing cases and eval results |
-| `examples/CLAUDE.md` | the user-level rule file (tier table, skill routing) |
+| `examples/CLAUDE.md` | the user-level rule file (general rules, environment) |
+| `examples/CLAUDE.code.md` | the rule file for the software folder (tier table, skill routing) |
 | `tests/` | one self-checking script per file; each prints `ok` |
 | `docs/` | architecture, change records, research notes |
 

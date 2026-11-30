@@ -44,7 +44,7 @@ missing 'Tier: T0|T1|T2|T3' trailer in commit message
 
 hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 的 Claude Code 桌面版，見 `docs/changes/2026-11-04-hook-payload-spike.md`）Bash 與 PowerShell 工具中有設定此變數；其他版本與平台未驗證。你在一般終端機直接 `git commit` 不受檢查。
 
-要使用 skills，把需要的目錄從 `skills/` 複製到 `~/.claude/skills/`。`examples/CLAUDE.md` 是作者使用的使用者層規則檔（Tier 表和 skill 路由），使用前請自行調整。
+要使用 skills，把需要的目錄從 `skills/` 複製到 `~/.claude/skills/`。`examples/CLAUDE.md` 是作者使用的使用者層規則檔（`~/.claude/CLAUDE.md`），`examples/CLAUDE.code.md` 是 Tier 表和 skill 路由，放在 `~/code/CLAUDE.md`，只在 `~/code` 底下的資料夾載入；使用前請自行調整。
 
 ## 內容清單
 
@@ -60,7 +60,8 @@ hook 只在 `CLAUDE_CODE_CHILD_SESSION=1` 時作用。作者實測（Windows 11 
 | `skills/project-report-deck` | 讓依書面計畫做的簡報不說得比計畫多：說法清單、圖表決定表、待確認事項頁 |
 | `tools/` | `gate.py`、`skill_audit.py` |
 | `evals/` | 路由案例和評估結果 |
-| `examples/CLAUDE.md` | 使用者層規則檔（Tier 表和 skill 路由） |
+| `examples/CLAUDE.md` | 使用者層規則檔（通用規則、環境） |
+| `examples/CLAUDE.code.md` | 軟體資料夾的規則檔（Tier 表和 skill 路由） |
 | `tests/` | 每個檔案各自檢查，通過時印出 `ok` |
 | `docs/` | 架構、變更紀錄、研究筆記 |
 
